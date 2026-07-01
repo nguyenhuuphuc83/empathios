@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-canvas text-ink antialiased;
+}
+
+/* Prose-ish rendering for generated deliverables */
+.doc-body p {
+  @apply mb-3 leading-relaxed;
+}
+
+/* Print: only the deliverable document, clean margins */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-full {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

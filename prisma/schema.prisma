@@ -1,0 +1,36 @@
+// Credence — PRODUCTION data model (reference only; NOT wired into the prototype).
+//
+// The runnable prototype persists to a JSON file store (src/lib/store.ts) so it
+// runs with zero external dependencies. This schema is the production target
+// described in docs/04-data-model.md: swap src/lib/store.ts for a Prisma client
+// against Postgres and these models back the same store API. Kept minimal here;
+// the doc covers the fully-normalized ontology tables.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Single-org: exactly one Ontology row is the source of truth.
+model Ontology {
+  id        String   @id @default("singleton")
+  data      String // JSON, validated by OntologySchema
+  updatedAt DateTime @updatedAt
+}
+
+model Deliverable {
+  id        String   @id @default(cuid())
+  type      String // registry key, e.g. "sales-proposal"
+  title     String
+  status    String   @default("draft") // draft | generating | ready | error
+  engine    String   @default("mock") // mock | claude — which generator produced it
+  inputs    String // JSON: the answers to the deliverable's question set
+  content   String? // JSON: GeneratedContent (null until generated)
+  error     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
